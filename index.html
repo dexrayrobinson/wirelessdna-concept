@@ -79,7 +79,7 @@ section{padding:56px 0}
 .deckTop .sp{margin-left:auto;display:flex;gap:8px}
 .iconBtn{width:44px;height:44px;border-radius:50%;border:1px solid #3a3a46;background:#1d1d25;color:#fff;font-size:20px;cursor:pointer}
 .iconBtn:hover{background:var(--red);border-color:var(--red)}
-.slides{position:relative;min-height:560px}
+.slides{position:relative;min-height:520px}
 .slide{position:absolute;inset:0;padding:44px;display:none;flex-direction:column;justify-content:center}
 .slide.on{display:flex;animation:fade .4s ease}
 .slide .no{color:var(--gold);font-weight:900;letter-spacing:.16em;font-size:12px;text-transform:uppercase;margin-bottom:14px}
@@ -116,6 +116,31 @@ footer .wrap{display:grid;gap:14px}
 .slides{min-height:680px}
 nav{margin-left:0}
 }
+
+.photo{width:100%;height:100%;object-fit:cover;display:block}
+.heroPhoto{position:relative;border-radius:34px;overflow:hidden;min-height:520px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.heroPhoto img{position:absolute;inset:0}
+.heroPhoto .phone{position:absolute;left:18px;right:18px;bottom:18px;transform:none;padding:16px;background:rgba(20,20,25,.88);backdrop-filter:blur(6px)}
+.cardPhoto{height:190px;border-radius:16px;overflow:hidden;margin:-8px -8px 16px}
+.bannerPhoto{border-radius:20px;overflow:hidden;height:260px}
+.photoBand{border-radius:26px;overflow:hidden;position:relative;min-height:340px;margin-bottom:28px}
+.photoBand img{position:absolute;inset:0}
+.photoBand .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 28px 22px;color:#fff;background:linear-gradient(transparent,rgba(10,10,14,.85));font-weight:800;font-size:clamp(20px,3vw,30px)}
+.splitPhoto{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.splitPhoto figure{border-radius:22px;overflow:hidden;position:relative;min-height:320px}
+.splitPhoto img{position:absolute;inset:0}
+.splitPhoto figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;color:#fff;font-weight:800;background:linear-gradient(transparent,rgba(10,10,14,.85))}
+.slide.hasPhoto{padding-right:46%}
+.slide.hasPhoto .slideImg{position:absolute;top:0;right:0;bottom:0;width:42%;object-fit:cover}
+.slide.hasPhoto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 52%,rgba(16,16,20,.25) 78%,transparent);pointer-events:none}
+.slide.hasPhoto>*{position:relative;z-index:2}
+@media(max-width:900px){
+.heroPhoto{min-height:460px}
+.splitPhoto{grid-template-columns:1fr}
+.slide.hasPhoto{padding-right:22px;padding-bottom:300px;justify-content:flex-start}
+.slide.hasPhoto .slideImg{top:auto;left:0;width:100%;height:270px}
+.slide.hasPhoto:after{background:linear-gradient(180deg,var(--ink) 55%,transparent)}
+}
 </style>
 </head>
 <body>
@@ -143,13 +168,13 @@ nav{margin-left:0}
 <button class="btn ghost" data-go="campaigns">Watch the campaign</button>
 </div>
 </div>
-<div class="phone" aria-label="Arrival messages illustration">
+<div class="heroPhoto"><img class="photo" src="photos/airport-couple-hug.jpg" alt="Family reuniting with a hug at airport arrivals"><div class="phone" aria-label="Arrival messages illustration">
 <div class="notch"></div>
 <div class="bubble"><b>Family group chat</b>Have you landed yet?</div>
 <div class="bubble me"><b>You · Pearson arrivals</b>Just landed. Number already works.</div>
 <div class="bubble"><b>Mom</b>Call me. I want to hear your voice.</div>
 <div class="bubble me"><b>You</b>Calling now. You are my first call home.</div>
-</div>
+</div></div>
 </div></div>
 <div class="wrap"><div class="stats">
 <div class="stat"><b>82+</b><span>locations across Canada</span></div>
@@ -160,15 +185,15 @@ nav{margin-left:0}
 <section><div class="wrap">
 <div class="secHead"><h2>One team for every arrival story.</h2><p>Students, families, workers, visitors and businesses. Pick your door. We will meet you there.</p></div>
 <div class="grid">
-<article class="card"><span class="tag">New to Canada</span><h3>CanadianSIM</h3><p>Order from home. Your number activates 24 hours before you land. No contract. No activation fee when you order before arrival.</p><p style="margin-top:16px"><button class="btn dark" data-go="sim">Plans from $35</button></p></article>
-<article class="card"><span class="tag">At the airport</span><h3>Airport stores</h3><p>SIM pickup at six airports, with real people at arrivals who set travellers up every day. Pearson Terminal 1 and Terminal 3 lead the way.</p><p style="margin-top:16px"><button class="btn dark" data-go="airports">Find your airport</button></p></article>
-<article class="card"><span class="tag">Everyday and business</span><h3>Stores and business</h3><p>An exclusive authorized dealer of Rogers, Fido and Chatr, with personal plans, devices, home internet and business communication support.</p><p style="margin-top:16px"><button class="btn dark" data-go="about">Why Wireless DNA</button></p></article>
+<article class="card"><div class="cardPhoto"><img class="photo" loading="lazy" src="photos/student-calling.jpg" alt="International student calling home from campus stairs"></div><span class="tag">New to Canada</span><h3>CanadianSIM</h3><p>Order from home. Your number activates 24 hours before you land. No contract. No activation fee when you order before arrival.</p><p style="margin-top:16px"><button class="btn dark" data-go="sim">Plans from $35</button></p></article>
+<article class="card"><div class="cardPhoto"><img class="photo" loading="lazy" src="photos/airport-traveller-phone.jpg" alt="Traveller checking her phone with luggage in an airport terminal"></div><span class="tag">At the airport</span><h3>Airport stores</h3><p>SIM pickup at six airports, with real people at arrivals who set travellers up every day. Pearson Terminal 1 and Terminal 3 lead the way.</p><p style="margin-top:16px"><button class="btn dark" data-go="airports">Find your airport</button></p></article>
+<article class="card"><div class="cardPhoto"><img class="photo" loading="lazy" src="photos/students-talking.jpg" alt="Diverse students talking together on campus"></div><span class="tag">Everyday and business</span><h3>Stores and business</h3><p>An exclusive authorized dealer of Rogers, Fido and Chatr, with personal plans, devices, home internet and business communication support.</p><p style="margin-top:16px"><button class="btn dark" data-go="about">Why Wireless DNA</button></p></article>
 </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
 <div class="banner">
 <div><h2>Who would you call back home first?</h2><p>Our new campaign lives where arrival happens. Open the Campaigns tab and flip through the slideshow.</p></div>
-<div><button class="btn ghost" data-go="campaigns">Open the slideshow</button></div>
+<div class="bannerPhoto"><img class="photo" loading="lazy" src="photos/woman-headwrap-call.jpg" alt="Woman smiling on a video call home"></div>
 </div>
 </div></section>
 </div>
@@ -187,6 +212,12 @@ nav{margin-left:0}
 </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
+<div class="splitPhoto">
+<figure><img class="photo" loading="lazy" src="photos/young-woman-call.jpg" alt="Young woman smiling on a video call outdoors"><figcaption>First call home. No roaming shock.</figcaption></figure>
+<figure><img class="photo" loading="lazy" src="photos/south-asian-family.jpg" alt="South Asian family embracing together"><figcaption>Family stays one call away.</figcaption></figure>
+</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
 <div class="secHead"><h2>How it works.</h2><p>Four steps. Done before baggage claim.</p></div>
 <div class="steps">
 <div class="step"><i>1</i><h3>Order your plan</h3><p>Tell us your arrival date. Pay for your first month today.</p></div>
@@ -200,6 +231,7 @@ nav{margin-left:0}
 <div class="tab" id="tab-airports">
 <section><div class="wrap">
 <div class="secHead"><h2>We meet you at arrivals.</h2><p>CanadianSIM pickup at six airports, backed by a national store network of 82 plus locations. Order before you fly and pick up when you land.</p></div>
+<div class="photoBand"><img class="photo" loading="lazy" src="photos/airport-terminal.jpg" alt="Travellers with luggage in a bright airport terminal"><div class="cap">Arrivals is where we work.</div></div>
 <div class="airports">
 <div class="airport"><b>YYZ</b><span>Toronto Pearson. Terminal 1 and Terminal 3.</span></div>
 <div class="airport"><b>YOW</b><span>Ottawa. Pickup ready on arrival.</span></div>
@@ -229,15 +261,15 @@ nav{margin-left:0}
 </div></div>
 <div class="progress"><i id="prog"></i></div>
 <div class="slides" id="slides">
-<article class="slide on"><div class="no">The campaign</div><h2>Who would you call <em>back home first?</em></h2><p class="big">Your phone is set up. Your Canadian number works. One person gets the first call. That moment is the campaign.</p></article>
-<article class="slide"><div class="no">The insight</div><h2>Arrival day is emotional. <em>Connectivity is personal.</em></h2><p class="big">Nobody dreams about a SIM card. Everybody dreams about hearing a familiar voice say, you made it. CanadianSIM owns the minute that call becomes possible.</p></article>
+<article class="slide on hasPhoto"><img class="slideImg" loading="lazy" src="photos/family-hug.jpg" alt="Family hugging at a reunion"><div class="no">The campaign</div><h2>Who would you call <em>back home first?</em></h2><p class="big">Your phone is set up. Your Canadian number works. One person gets the first call. That moment is the campaign.</p></article>
+<article class="slide hasPhoto"><img class="slideImg" loading="lazy" src="photos/woman-headphones-wave.jpg" alt="Woman waving on a video call with headphones"><div class="no">The insight</div><h2>Arrival day is emotional. <em>Connectivity is personal.</em></h2><p class="big">Nobody dreams about a SIM card. Everybody dreams about hearing a familiar voice say, you made it. CanadianSIM owns the minute that call becomes possible.</p></article>
 <article class="slide"><div class="no">The format</div><h2>Three beats. <em>Every episode.</em></h2>
 <div class="slideCols">
 <div><h3>1. The question</h3><p>Vox pops at Pearson arrivals and in store. Who gets your first call home?</p></div>
 <div><h3>2. The setup</h3><p>Phone comes alive. Number active. Thumb hovers over one name.</p></div>
 <div><h3>3. The call</h3><p>Split screen with home. Real reactions. Consent first, always.</p></div>
 </div></article>
-<article class="slide"><div class="no">Episode ideas</div><h2>Stories already <em>waiting at arrivals.</em></h2>
+<article class="slide hasPhoto"><img class="slideImg" loading="lazy" src="photos/black-family-hug.jpg" alt="Family sharing a group hug"><div class="no">Episode ideas</div><h2>Stories already <em>waiting at arrivals.</em></h2>
 <div class="slideCols">
 <div><h3>The student</h3><p>First call to mom from Terminal 1. Orientation can wait one minute.</p></div>
 <div><h3>The reunion</h3><p>Family visiting for the first time. The call that says, I am here.</p></div>
@@ -250,7 +282,7 @@ nav{margin-left:0}
 <img src="posts/05-call-home.png" alt="Call home mock post">
 <img src="posts/04-airport-pickup.png" alt="Airport pickup mock post">
 </div></article>
-<article class="slide"><div class="no">The rollout</div><h2>A series, <em>not a post.</em></h2>
+<article class="slide hasPhoto"><img class="slideImg" loading="lazy" src="photos/family-airport-window.jpg" alt="Family silhouette looking out an airport window at a plane"><div class="no">The rollout</div><h2>A series, <em>not a post.</em></h2>
 <div class="slideCols">
 <div><h3>Weekly episodes</h3><p>One First Call Home reel a week from airport and store floors.</p></div>
 <div><h3>Monthly best of</h3><p>The strongest calls cut into one shareable film each month.</p></div>
@@ -303,6 +335,7 @@ nav{margin-left:0}
 </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
+<div class="photoBand"><img class="photo" loading="lazy" src="photos/senior-woman-wave.jpg" alt="Woman waving hello on a video call"><div class="cap">People first. Since 1999.</div></div>
 <div class="grid">
 <article class="card"><span class="tag">Personal</span><h3>Plans and devices</h3><p>Latest devices, mobile plans and home internet, with in store support from people who know the products.</p></article>
 <article class="card"><span class="tag">Business</span><h3>Communication that scales</h3><p>Wireless and internet solutions for small, medium and enterprise teams, from one rep who stays with your account.</p></article>
